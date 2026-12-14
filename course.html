@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Курс по шагам: хадисы от теории к практике | Hadith Beginner</title>
+<meta name="description" content="Курс из 6 уроков в формате слайдов: теория, видео, вопросы, тренажёрные задания «собери порядок», ситуции из практики и поиск ошибок. Прогресс сохраняется в браузере.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128214;</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="Hadith Beginner — на главную">
+      <span class="logo-mark" aria-hidden="true">۞</span>
+      <span><strong>Hadith Beginner</strong><small>основы хадисов на русском</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ Меню</button>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a href="index.html#osnovy">Основы</a>
+      <a href="index.html#hadisy">Хадисы с толкованиями</a>
+      <a href="course.html" class="active">Курс</a>
+      <a href="database.html">Главные хадисы</a>
+      <a href="quiz.html">Тест</a>
+      <a href="trainer.html">Тренажёр</a>
+      <a href="index.html#slovar">Словарь</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Режим курса · слайд за слайдом</p>
+      <h1>Курс: от первого понятия — до проверки вирусной цитаты</h1>
+      <p class="lead">Шесть уроков идут по порядку и открываются один за другим. Внутри каждого урока слайды сменяют друг друга: сначала теория, затем видео, вопрос, практическое задание или поиск ошибки. Кнопка «Далее» для заданий активируется после ответа — так нельзя случайно пропустить практику.</p>
+      <div class="trainer-progress">
+        <div class="quiz-head light-head"><span id="courseProgressText">Пройдено уроков: 0 из 6</span><span>прогресс — в вашем браузере</span></div>
+        <div class="progress-track small light-track"><div class="progress-fill" id="courseProgressFill" style="width:0%"></div></div>
+      </div>
+      <p class="course-finish-note" id="courseFinishNote" hidden>🎉 Все шесть уроков пройдены! Закрепите результат тестом, тренажёром и базой главных хадисов — ссылки появятся на финальном слайде последнего урока.</p>
+      <p><button type="button" class="btn btn-ghost light" id="courseResetBtn">Сбросить прогресс курса</button></p>
+    </div>
+  </section>
+
+  <section class="section wrap course-layout" aria-labelledby="lessonHeading">
+    <aside class="course-roadmap-box">
+      <h2 class="roadmap-title">Маршрут курса</h2>
+      <nav class="course-roadmap" id="courseRoadmap" aria-label="Уроки курса"></nav>
+      <div class="warn-box muted">
+        <strong>Как проходить:</strong> уроки открываются по очереди. Пройденный урок можно открыть ещё раз в любой момент — лучший счёт сохранится.
+      </div>
+      <div class="cards-mini-links">
+        <a href="quiz.html">🎓 Большой тест (20 вопросов)</a>
+        <a href="trainer.html">🧭 Полный тренажёр (4 этапа)</a>
+        <a href="database.html">🗄️ База главных хадисов</a>
+      </div>
+    </aside>
+
+    <div class="course-main">
+      <p class="eyebrow" id="slideCounter">Урок 1</p>
+      <h2 id="lessonHeading">Что такое хадис?</h2>
+      <p class="section-lead" id="lessonSubheading"></p>
+      <div class="progress-track small course-slide-progress"><div class="progress-fill" id="slideProgress" style="width:0%"></div></div>
+      <p class="hint" id="lessonScoreLabel"></p>
+
+      <div class="slide-box" id="slideBox" aria-live="polite"></div>
+
+      <div class="slide-nav">
+        <button type="button" class="btn btn-ghost dark" id="prevSlideBtn">← Назад</button>
+        <button type="button" class="btn btn-primary" id="nextSlideBtn">Далее →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Hadith Beginner</strong> — курс по шагам: теория, видео, вопросы, практика и поиск ошибок в одном маршруте.</p>
+    <p class="footer-links">
+      <a href="index.html">Главная</a> · <a href="course.html">Курс</a> · <a href="database.html">Главные хадисы</a> · <a href="quiz.html">Тест</a> · <a href="trainer.html">Тренажёр</a> · <a href="index.html#slovar">Словарь</a>
+    </p>
+  </div>
+</footer>
+
+<script src="js/course-data.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/course.js"></script>
+</body>
+</html>
