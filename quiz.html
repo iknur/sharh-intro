@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128214;</text></svg>">
 </head>
-<body>
+<body class="fit-screen">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="index.html" aria-label="Hadith Beginner — на главную">
@@ -28,17 +28,23 @@
   </div>
 </header>
 
-<main>
-  <section class="page-hero">
+<main class="fit-main">
+  <div class="step-viewport" id="quizViewport">
+  <section class="page-hero step-screen active" id="introScreen">
     <div class="wrap">
       <p class="eyebrow">Отдельная страница · проверка понимания</p>
       <h1>Тест: основы и каверзные ошибки</h1>
-      <p class="lead">Сначала — база: иснад, матн, условия сахиха и главные сборники. Затем — режим «Найди ошибку»: там каждое утверждение выглядит правдоподобно, но содержит типичный подвох новичка (невозможный номер хадиса, разрыв цепочки по датам, «слабый значит выдуманный» и т. п.).</p>
+      <p class="lead">Базовые вопросы + каверзный режим «найди ошибку». Один вопрос — один экран.</p>
+      <details class="spoiler"><summary>Подробнее о режимах</summary>
+        <p>В режиме «Найди ошибку» каждое утверждение правдоподобно, но содержит подвох новичка: невозможный номер хадиса, разрыв цепочки по датам жизни, подмену «слабый = выдуманный» и т. п. После финиша — разбор всех ошибок.</p>
+      </details>
+      <p><button type="button" class="btn btn-primary" id="quizIntroNext">Далее: выбрать режим →</button></p>
       <p><a class="btn btn-ghost light" href="index.html#osnovy">← Повторить основы</a> <a class="btn btn-ghost light" href="trainer.html">К тренажёру →</a></p>
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="modeTitle">
+  <section class="step-screen" id="modeScreen" aria-labelledby="modeTitle">
+    <div class="wrap">
     <h2 id="modeTitle">Выберите режим</h2>
     <div class="mode-grid" role="group" aria-label="Режимы теста">
       <button type="button" class="mode-btn active" data-mode="basic">
@@ -51,7 +57,16 @@
         <strong>Смешанный</strong><span>все 20 вопросов вперемешку</span><small data-best="mixed"></small>
       </button>
     </div>
+    <p class="hint">Сначала нажмите режим, затем «Начать». Лучший результат хранится в браузере.</p>
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-ghost dark" id="modeBackBtn">← Назад</button>
+      <button type="button" class="btn btn-primary" id="quizStartBtn">Начать тест →</button>
+    </div>
+    </div>
+  </section>
 
+  <section class="step-screen" id="quizScreen" aria-labelledby="quizQuestion">
+    <div class="wrap">
     <div class="quiz-box" id="quizBox">
       <div class="quiz-head">
         <span id="quizStep">Вопрос 1 из 10</span>
@@ -62,6 +77,7 @@
       <div class="quiz-options" id="quizOptions"></div>
       <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
       <div class="quiz-actions">
+        <button type="button" class="btn btn-ghost dark" id="quizPrevBtn">← Назад</button>
         <button type="button" class="btn btn-primary" id="quizNextBtn" hidden>Следующий вопрос</button>
         <button type="button" class="btn btn-ghost dark" id="quizRestartBtn" hidden>Пройти заново</button>
       </div>
@@ -75,8 +91,9 @@
         </p>
       </div>
     </div>
-    <p class="hint">Лучший результат по каждому режиму сохраняется в браузере (localStorage).</p>
+    </div>
   </section>
+  </div><!-- /step-viewport -->
 </main>
 
 <footer class="site-footer">

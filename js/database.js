@@ -40,36 +40,48 @@
         '<p class="card-translation">«' + h.translation + "»</p>" +
         '<p class="narrator"><span class="tag source">Источник: ' + h.sourceShort + "</span></p>" +
         '<div class="db-fields">' +
-          "<h4>1. Контекст</h4><p>" + rec.context + "</p>" +
-          "<h4>2. Связанные тексты (не изолированно)</h4><ul>" + related + "</ul>" +
-          "<h4>3. Арабский нюанс</h4><p>" + rec.arabicWord + "</p>" +
-          "<h4>4. Иснад — кратко</h4><p>" + rec.isnadNote + "</p>" +
+          "<h4>Контекст</h4><p>" + rec.context + "</p>" +
+          "<h4>Связанные тексты (не изолированно)</h4><ul>" + related + "</ul>" +
           '<div class="caution-box"><h4>⚠️ Осторожно с выводом</h4><p>' + rec.caution + "</p></div>" +
-          "<h4>5. Степень и полная ссылка</h4><p>" + h.grade + "</p><p>" + h.sourceFull + "</p>" +
+          '<details class="spoiler"><summary>Подробнее: арабский нюанс, иснад, степень и полная ссылка</summary>' +
+          "<h4>Арабский нюанс</h4><p>" + rec.arabicWord + "</p>" +
+          "<h4>Иснад — кратко</h4><p>" + rec.isnadNote + "</p>" +
+          "<h4>Степень и полная ссылка</h4><p>" + h.grade + "</p><p>" + h.sourceFull + "</p>" +
+          "</details>" +
         "</div>" +
         '<p><a href="index.html#hadith-' + h.id + '">Полная карточка с толкованием на главной →</a></p>' +
       "</article>";
   }
 
-  function render() {
+  var filtered = [];
+  var dbIndex = 0;
+  function render(reset) {
     var q = searchEl.value.trim().toLowerCase();
     var filter = roleEl.value;
-    var shown = 0;
-    var html = "";
-    extra.records.forEach(function (rec) {
+    filtered = extra.records.filter(function (rec) {
       var h = hadithsById[rec.id];
-      if (!h) return;
-      if (!roleMatches(rec.role, filter)) return;
-      if (q && recordText(rec, h).indexOf(q) === -1) return;
-      html += cardHTML(rec);
-      shown++;
+      if (!h) return false;
+      if (!roleMatches(rec.role, filter)) return false;
+      if (q && recordText(rec, h).indexOf(q) === -1) return false;
+      return true;
     });
-    grid.innerHTML = html;
-    countEl.textContent = "Записей: " + shown + " из " + extra.records.length;
-    emptyEl.hidden = shown !== 0;
+    if (reset) dbIndex = 0;
+    if (dbIndex > filtered.length - 1) dbIndex = Math.max(0, filtered.length - 1);
+    grid.innerHTML = filtered.length ? cardHTML(filtered[dbIndex]) : "";
+    countEl.textContent = filtered.length ? "Запись " + (dbIndex + 1) + " из " + filtered.length : "Ничего не нашлось";
+    emptyEl.hidden = filtered.length !== 0;
+    var counter = document.getElementById("dbCounter");
+    if (counter) counter.textContent = filtered.length ? (dbIndex + 1) + " / " + filtered.length : "0 / 0";
+    var p = document.getElementById("dbPrev"), n = document.getElementById("dbNext");
+    if (p) p.disabled = dbIndex <= 0;
+    if (n) n.disabled = dbIndex >= filtered.length - 1;
   }
 
-  searchEl.addEventListener("input", render);
-  roleEl.addEventListener("change", render);
-  render();
+  searchEl.addEventListener("input", function () { render(true); });
+  roleEl.addEventListener("change", function () { render(true); });
+  var dbPrevBtn = document.getElementById("dbPrev");
+  var dbNextBtn = document.getElementById("dbNext");
+  if (dbPrevBtn) dbPrevBtn.addEventListener("click", function () { dbIndex--; render(false); });
+  if (dbNextBtn) dbNextBtn.addEventListener("click", function () { dbIndex++; render(false); });
+  render(true);
 })();

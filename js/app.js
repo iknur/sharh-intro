@@ -73,36 +73,57 @@
         '<p class="card-translation">«' + h.translation + "»</p>" +
         '<p class="narrator"><span class="tag source">Источник: ' + h.sourceShort + "</span></p>" +
         '<div class="card-actions">' +
-          '<button type="button" class="small-btn" data-action="toggle" aria-expanded="false">Показать разбор</button>' +
           '<button type="button" class="small-btn secondary" data-action="copy">Копировать ссылку</button>' +
           '<button type="button" class="small-btn ' + (isLearned ? "learned-btn" : "secondary") + '" data-action="learn" aria-pressed="' + isLearned + '">' +
             (isLearned ? "✓ Изучено" : "Отметить изученным") + "</button>" +
         "</div>" +
         '<p class="copy-status" data-copy-status aria-live="polite"></p>' +
-        '<div class="hadith-detail" hidden>' +
+        '<details class="spoiler hadith-detail"><summary>Толкование, пользы и полная ссылка — подробнее</summary>' +
           "<h4>Степень достоверности</h4><p>" + h.grade + "</p>" +
           "<h4>Толкование (краткий шарх)</h4><p>" + h.explanation + "</p>" +
           "<h4>Практические пользы</h4><ul>" + benefits + "</ul>" +
           "<h4>Полная библиографическая ссылка</h4><p>" + h.sourceFull + "</p>" +
-        "</div>" +
+        "</details>" +
       "</article>";
   }
 
-  function renderHadiths() {
+  var libFiltered = [];
+  var libIndex = 0;
+  function computeFiltered() {
     var q = searchInput.value.trim().toLowerCase();
     var theme = themeFilter.value;
     var src = sourceFilter.value;
-    var filtered = hadiths.filter(function (h) {
+    return hadiths.filter(function (h) {
       if (!themeMatches(h, theme)) return false;
       if (!sourceMatches(h, src)) return false;
       if (onlyLearned.checked && !learned.has(h.id)) return false;
       if (q && textOf(h).indexOf(q) === -1) return false;
       return true;
     });
-    grid.innerHTML = filtered.map(cardHTML).join("");
-    resultsCount.textContent = "Показано: " + filtered.length + " из " + hadiths.length;
-    emptyState.hidden = filtered.length !== 0;
   }
+  function renderHadiths(reset) {
+    libFiltered = computeFiltered();
+    if (reset) libIndex = 0;
+    if (libIndex > libFiltered.length - 1) libIndex = Math.max(0, libFiltered.length - 1);
+    if (libIndex < 0) libIndex = 0;
+    grid.innerHTML = libFiltered.length ? cardHTML(libFiltered[libIndex]) : "";
+    resultsCount.textContent = libFiltered.length
+      ? "Хадис " + (libIndex + 1) + " из " + libFiltered.length + " (всего " + hadiths.length + ")"
+      : "Ничего не нашлось";
+    emptyState.hidden = libFiltered.length !== 0;
+    var counter = document.getElementById("hadithCounter");
+    if (counter) counter.textContent = libFiltered.length ? (libIndex + 1) + " / " + libFiltered.length : "0 / 0";
+    var prev = document.getElementById("hadithPrev");
+    var next = document.getElementById("hadithNext");
+    if (prev) prev.disabled = libIndex <= 0;
+    if (next) next.disabled = libIndex >= libFiltered.length - 1;
+    var screen = document.getElementById("hadisy");
+    if (screen) screen.scrollTop = 0;
+  }
+  var hadithPrevBtn = document.getElementById("hadithPrev");
+  var hadithNextBtn = document.getElementById("hadithNext");
+  if (hadithPrevBtn) hadithPrevBtn.addEventListener("click", function () { libIndex--; renderHadiths(false); });
+  if (hadithNextBtn) hadithNextBtn.addEventListener("click", function () { libIndex++; renderHadiths(false); });
 
   grid.addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-action]");
@@ -156,16 +177,17 @@
   /* Случайный хадис */
   document.getElementById("randomHadithBtn").addEventListener("click", function () {
     searchInput.value = ""; themeFilter.value = "all"; sourceFilter.value = "all"; onlyLearned.checked = false;
-    renderHadiths();
-    var pick = hadiths[Math.floor(Math.random() * hadiths.length)];
-    var card = document.getElementById("hadith-" + pick.id);
-    document.getElementById("hadisy").scrollIntoView({ behavior: "smooth" });
+    libFiltered = computeFiltered();
+    libIndex = Math.floor(Math.random() * libFiltered.length);
+    renderHadiths(false);
+    var wizardRoot = document.querySelector("[data-wizard]");
+    if (wizardRoot && wizardRoot._wizardGoTo) wizardRoot._wizardGoTo("hadisy");
+    else { var s = document.getElementById("hadisy"); if (s) s.scrollIntoView({ behavior: "smooth" }); }
+    var card = grid.querySelector(".hadith-card");
     if (card) {
       card.classList.add("is-flash");
       var detail = card.querySelector(".hadith-detail");
-      var toggleBtn = card.querySelector('[data-action="toggle"]');
-      if (detail.hidden) { detail.hidden = false; toggleBtn.textContent = "Скрыть разбор"; toggleBtn.setAttribute("aria-expanded", "true"); }
-      setTimeout(function () { card.scrollIntoView({ behavior: "smooth", block: "center" }); }, 350);
+      if (detail) detail.open = true;
       setTimeout(function () { card.classList.remove("is-flash"); }, 3200);
     }
   });
@@ -244,21 +266,55 @@
     btn.addEventListener("click", function () { renderEval(parseInt(btn.getAttribute("data-step"), 10)); });
   });
 
-  /* ---------- Глоссарий ---------- */
+  /* ---------- Глоссарий: один термин за экран ---------- */
   var glossGrid = document.getElementById("glossaryGrid");
   var glossSearch = document.getElementById("glossarySearch");
   var glossEmpty = document.getElementById("glossaryEmpty");
-  function renderGlossary() {
+  var glossFiltered = [];
+  var glossIndex = 0;
+  function renderGlossary(reset) {
     var q = glossSearch.value.trim().toLowerCase();
-    var items = glossary.filter(function (g) {
+    glossFiltered = glossary.filter(function (g) {
       return !q || (g.term + " " + g.def).toLowerCase().indexOf(q) !== -1;
     });
-    glossGrid.innerHTML = items.map(function (g) {
-      return '<article class="gloss-card"><h3>' + g.term + "</h3><p>" + g.def + "</p></article>";
-    }).join("");
-    glossEmpty.hidden = items.length !== 0;
+    if (reset) glossIndex = 0;
+    if (glossIndex > glossFiltered.length - 1) glossIndex = Math.max(0, glossFiltered.length - 1);
+    glossGrid.innerHTML = glossFiltered.length
+      ? '<article class="gloss-card"><h3>' + glossFiltered[glossIndex].term + "</h3><p>" + glossFiltered[glossIndex].def + "</p></article>"
+      : "";
+    glossEmpty.hidden = glossFiltered.length !== 0;
+    var counter = document.getElementById("glossaryCounter");
+    if (counter) counter.textContent = glossFiltered.length ? (glossIndex + 1) + " / " + glossFiltered.length : "0 / 0";
+    var p = document.getElementById("glossaryPrev"), n = document.getElementById("glossaryNext");
+    if (p) p.disabled = glossIndex <= 0;
+    if (n) n.disabled = glossIndex >= glossFiltered.length - 1;
   }
-  glossSearch.addEventListener("input", renderGlossary);
+  glossSearch.addEventListener("input", function () { renderGlossary(true); });
+  var glossPrevBtn = document.getElementById("glossaryPrev");
+  var glossNextBtn = document.getElementById("glossaryNext");
+  if (glossPrevBtn) glossPrevBtn.addEventListener("click", function () { glossIndex--; renderGlossary(false); });
+  if (glossNextBtn) glossNextBtn.addEventListener("click", function () { glossIndex++; renderGlossary(false); });
+
+  /* ---------- Мини-проверка на главной ---------- */
+  document.querySelectorAll("[data-mini]").forEach(function (card) {
+    var correctIdx = parseInt(card.getAttribute("data-correct"), 10);
+    var feedback = card.querySelector("[data-mini-feedback]");
+    var answered = false;
+    card.querySelectorAll("[data-mini-opt]").forEach(function (btn, oi) {
+      btn.addEventListener("click", function () {
+        if (answered) return;
+        answered = true;
+        card.querySelectorAll("[data-mini-opt]").forEach(function (b, bi) {
+          b.disabled = true;
+          if (bi === correctIdx) b.classList.add("correct");
+          else if (bi === oi) b.classList.add("wrong");
+        });
+        var ok = oi === correctIdx;
+        feedback.textContent = (ok ? "✓ Верно. " : "✗ Неверно. ") + card.getAttribute("data-explain");
+        feedback.className = "quiz-feedback " + (ok ? "ok" : "bad");
+      });
+    });
+  });
 
   /* ---------- Тест ---------- */
   var quizIndex = 0, quizScore = 0, quizAnswered = false;

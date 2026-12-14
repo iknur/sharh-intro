@@ -57,7 +57,8 @@
       document.getElementById("stagePanel" + k).hidden = k !== n;
     });
     updateProgress();
-    document.getElementById("trainerTop").scrollIntoView({ behavior: "smooth", block: "start" });
+    var panel = document.getElementById("stagePanel" + n);
+    if (panel) panel.scrollTop = 0;
   }
   navBtns.forEach(function (b) {
     b.addEventListener("click", function () { showStage(parseInt(b.getAttribute("data-goto-stage"), 10)); });

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128214;</text></svg>">
 </head>
-<body>
+<body class="fit-screen">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="index.html" aria-label="Hadith Beginner — на главную">
@@ -28,12 +28,12 @@
   </div>
 </header>
 
-<main>
-  <section class="page-hero" id="trainerTop">
+<main class="fit-main">
+  <section class="page-hero compact" id="trainerTop">
     <div class="wrap">
       <p class="eyebrow">Отдельная страница · интерактивный тренажёр</p>
       <h1>Тренажёр по шагам: от цепочки к выводу</h1>
-      <p class="lead">Этапы открываются по очереди: сначала соберите иснад руками, затем научитесь называть вид хадиса по описанию, найдите ошибки в правдоподобных утверждениях и, наконец, проведите полную проверку одной вирусной цитаты.</p>
+      <p class="lead">Этапы открываются по очереди: иснад → классификация → ошибки → проверка.</p>
       <div class="trainer-progress">
         <div class="quiz-head light-head"><span id="trainerStagesLabel">Пройдено этапов: 0 из 4</span><span id="trainerTotalScore">Баллы: 0 из 25</span></div>
         <div class="progress-track small light-track"><div class="progress-fill" id="trainerProgress" style="width:0%"></div></div>
@@ -47,12 +47,13 @@
     </div>
   </section>
 
-  <section class="section wrap">
+  <section class="trainer-panels">
     <!-- STAGE 1 -->
     <div class="trainer-panel" id="stagePanel1">
       <p class="eyebrow">Этап 1 из 4</p>
       <h2>Соберите иснад по порядку</h2>
-      <p class="section-lead">Хадис «Дела — по намерениям» (аль-Бухари, 1). Нажмите карточки в порядке передачи: от Пророка ﷺ — к аль-Бухари. Нажатая карточка внизу убирает её из цепочки. Этап засчитывается только при полностью верной последовательности.</p>
+      <p class="section-lead">Нажимайте карточки от Пророка ﷺ до аль-Бухари (хадис «Дела — по намерениям», аль-Бухари, 1).</p>
+      <details class="spoiler"><summary>Подробнее</summary><p>Нажатая карточка внизу убирает её из цепочки. Этап засчитывается только при полностью верной последовательности.</p></details>
       <h3 class="tile-title">Доступные звенья</h3>
       <div class="tile-pool" id="isnadPool"></div>
       <h3 class="tile-title">Ваша цепочка</h3>
@@ -71,7 +72,8 @@
       <h2>Классифицируйте по описанию</h2>
       <p class="section-lead">В каждом задании описание хадиса или передачи нужно отнести к правильному виду: сахих, хасан, мутаватир, маукуф, слабый, выдуманный.</p>
       <div id="classifyList"></div>
-      <button type="button" class="btn btn-primary" id="toStage3" hidden>Все задания отвечены → Найди ошибку</button>
+      <p class="quiz-actions"><button type="button" class="btn btn-ghost dark" data-goto-stage="1">← Предыдущий этап: иснад</button>
+      <button type="button" class="btn btn-primary" id="toStage3" hidden>Все задания отвечены → Найди ошибку</button></p>
     </div>
 
     <!-- STAGE 3 -->
@@ -80,7 +82,8 @@
       <h2>🔍 Каверзный этап: найди ошибку</h2>
       <p class="section-lead">Каждое утверждение звучит уверенно, но в нём спрятана одна типичная ошибка: подмена маукуф на марфу‘, разрыв по датам жизни, игнорирование шаддз, искажение матна или невозможный номер. Укажите именно ошибку — объяснение подскажет, почему так нельзя.</p>
       <div id="mistakesList"></div>
-      <button type="button" class="btn btn-primary" id="toStage4" hidden>Все задания отвечены → Проверка по шагам</button>
+      <p class="quiz-actions"><button type="button" class="btn btn-ghost dark" data-goto-stage="2">← Предыдущий этап: классификация</button>
+      <button type="button" class="btn btn-primary" id="toStage4" hidden>Все задания отвечены → Проверка по шагам</button></p>
     </div>
 
     <!-- STAGE 4 -->
@@ -88,7 +91,8 @@
       <p class="eyebrow">Этап 4 из 4</p>
       <h2>Проверьте «вирусный хадис» по шагам</h2>
       <div class="scenario-box">
-        <p><strong>Ситуация:</strong> в соцсети — картинка: «Пророк ﷺ сказал: …» (без сборника и номера). 200 тысяч репостов, люди уже делают из цитаты категоричный вывод. Проведите проверку в правильном порядке: шаги открываются один за другим.</p></div>
+        <p><strong>Ситуация:</strong> в соцсети — картинка: «Пророк ﷺ сказал: …» без сборника и номера, 200 тысяч репостов. Проведите проверку по шагам.</p></div>
+      <p><button type="button" class="btn btn-ghost dark" data-goto-stage="3">← Предыдущий этап: ошибки</button></p>
       <div class="quiz-box verify-box" id="verifyBox"></div>
     </div>
 

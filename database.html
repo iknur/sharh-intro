@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128214;</text></svg>">
 </head>
-<body>
+<body class="fit-screen">
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="index.html" aria-label="Hadith Beginner — на главную">
@@ -28,8 +28,10 @@
   </div>
 </header>
 
-<main>
-  <section class="page-hero">
+<main class="fit-main wizard" data-wizard="database">
+  <div class="wizard-progress"><div class="wizard-progress-fill" data-wizard-progress></div></div>
+  <div class="step-viewport" data-wizard-viewport>
+  <section class="page-hero step-screen active" id="screen-intro">
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Малая база данных · 10 главных хадисов</p>
@@ -39,11 +41,11 @@
           <a class="inline-link" href="https://www.youtube.com/shorts/1diCyfmIePk" target="_blank" rel="noopener">«Хадисы — заблуждение для всех, кроме учёных»</a>:
           хадис нельзя брать изолированно и по одному переводу — нужен контекст, связанные тексты и проверка цепочки.
         </p>
-        <p class="lead small-note">
-          Парафраз ролика (по автотранскрипту YouTube; дословная атрибуция цитаты в нём неясна): мухаддис знает цепочки
+        <details class="spoiler"><summary>Парафраз ролика — подробнее</summary>
+          <p>По автотранскрипту YouTube (дословная атрибуция цитаты в нём неясна): мухаддис знает цепочки
           и их тонкости, передатчиков по старшинству, многие тексты наизусть и шесть сборников от учителя; и даже
-          «тысяча частей» названа лишь началом уровня.
-        </p>
+          «тысяча частей» названа лишь началом уровня.</p>
+        </details>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#legend">Проверить каждый хадис по 5 пунктам</a>
           <a class="btn btn-ghost light" href="trainer.html">Отработать на тренажёре</a>
@@ -59,7 +61,7 @@
     </div>
   </section>
 
-  <section class="section wrap" id="legend" aria-labelledby="legendTitle">
+  <section class="section wrap step-screen" id="legend" aria-labelledby="legendTitle">
     <p class="eyebrow">Как устроена каждая запись</p>
     <h2 id="legendTitle">Пять проверок перед любым выводом</h2>
     <p class="section-lead">Каждая карточка базы ниже отвечает на эти вопросы. Начинающий не обязан выполнять работу мухаддиса, но обязан не пропускать их молча.</p>
@@ -72,11 +74,11 @@
     </ol>
   </section>
 
-  <section class="section section-alt" aria-labelledby="dbTitle">
+  <section class="section section-alt step-screen" id="dbrec" aria-labelledby="dbTitle">
     <div class="wrap">
       <p class="eyebrow">База данных</p>
       <h2 id="dbTitle">10 главных хадисов с полными записями</h2>
-      <p class="section-lead">Записи дополняют карточки на главной странице: здесь добавлены контекст, связанные тексты, разбор арабского термина, примечание по иснаду и типичный ложный вывод, которого нужно избегать.</p>
+      <p class="section-lead">Одна запись за экран: листайте кнопками. Подробности по иснаду и полные ссылки — под спойлером в карточке.</p>
       <div class="controls" role="search">
         <label class="control">
           <span>Поиск по базе</span>
@@ -95,11 +97,25 @@
         </label>
         <p class="results-count" id="dbCount" aria-live="polite"></p>
       </div>
-      <div class="db-grid" id="databaseGrid"></div>
-      <p class="empty-state" id="dbEmpty" hidden>Запись не найдена. Попробуйте смягчить запрос.</p>
-      <p class="note" id="dbVideoNote"></p>
+      <div class="single-card-wrap">
+        <div class="db-grid" id="databaseGrid"></div>
+        <p class="empty-state" id="dbEmpty" hidden>Запись не найдена. Попробуйте смягчить запрос.</p>
+        <div class="pager-nav">
+          <button type="button" class="wizard-btn prev" id="dbPrev">← Предыдущая</button>
+          <span class="pager-counter" id="dbCounter" aria-live="polite"></span>
+          <button type="button" class="wizard-btn next" id="dbNext">Следующая →</button>
+        </div>
+      </div>
+      <details class="spoiler"><summary>Источник идеи базы — подробнее</summary><p id="dbVideoNote"></p></details>
     </div>
   </section>
+  </div><!-- /step-viewport -->
+  <nav class="wizard-nav" aria-label="Навигация по экранам">
+    <button type="button" class="wizard-btn prev" data-wizard-prev>← Назад</button>
+    <div class="wizard-dots" data-wizard-dots aria-hidden="true"></div>
+    <span class="wizard-counter" data-wizard-counter aria-live="polite"></span>
+    <button type="button" class="wizard-btn next" data-wizard-next>Далее →</button>
+  </nav>
 </main>
 
 <footer class="site-footer">
@@ -116,5 +132,6 @@
 <script src="js/main-hadiths-data.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/database.js"></script>
+<script src="js/wizard.js"></script>
 </body>
 </html>

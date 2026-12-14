@@ -144,7 +144,7 @@
     if (slide.type === "theory") {
       html += "<h3>" + slide.title + "</h3><ul class='slide-points'>" +
         slide.points.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>" +
-        (slide.tip ? '<div class="tip-box"><strong>Запомните:</strong> ' + slide.tip + "</div>" : "");
+        (slide.tip ? '<details class="spoiler"><summary>Запомните — подробнее</summary><p>' + slide.tip + "</p></details>" : "");
       slideBox.innerHTML = html;
     } else if (slide.type === "video") {
       html += "<h3>" + slide.title + "</h3>" +
@@ -301,7 +301,7 @@
     persistPosition();
     renderSlide();
     renderRoadmap();
-    slideBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    slideBox.scrollTop = 0;
   }
 
   function restartLesson(id) {
@@ -331,7 +331,7 @@
     }
     persistPosition();
     renderSlide(); renderRoadmap();
-    slideBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    slideBox.scrollTop = 0;
   });
 
   var resetBtn = document.getElementById("courseResetBtn");
