@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Страница не найдена (404) | Hadith Beginner</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128214;</text></svg>">
+<style>
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#f7f3ea;color:#1e2a26;margin:0;line-height:1.65}
+  .wrap{max-width:680px;margin:0 auto;padding:70px 20px;text-align:center}
+  .code{font-family:Georgia,serif;font-size:4rem;color:#0f5b4d;margin:0}
+  h1{font-family:Georgia,serif;color:#093b31}
+  a{color:#0f5b4d;font-weight:600}
+  .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .links a{background:#0f5b4d;color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px}
+  .links a.secondary{background:#fff;color:#0f5b4d;border:1px solid #0f5b4d}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="code">404</p>
+  <h1>Такой страницы нет</h1>
+  <p>Возможно, адрес устарел или в ссылке опечатка. На главном сайте — основы хадисов, библиотека с толкованиями, тест, тренажёр и база главных хадисов.</p>
+  <nav class="links" aria-label="Полезные ссылки">
+    <a href="index.html" data-page="index.html">На главную</a>
+    <a class="secondary" href="database.html" data-page="database.html">Главные хадисы</a>
+    <a class="secondary" href="quiz.html" data-page="quiz.html">Тест</a>
+    <a class="secondary" href="trainer.html" data-page="trainer.html">Тренажёр</a>
+  </nav>
+</main>
+<script>
+(function () {
+  /* GitHub Pages (project pages) отдаёт 404.html для любого неизвестного пути,
+     поэтому относительные ссылки могут указывать не туда. Для github.io
+     базовый сегмент пути — имя репозитория; подставляем его явно. */
+  var seg = location.pathname.split("/").filter(Boolean);
+  var base = "";
+  if (location.hostname.slice(-9) === ".github.io" && seg.length) base = "/" + seg[0] + "/";
+  else if (location.protocol === "http:" || location.protocol === "https:") base = "/";
+  if (!base) return;
+  document.querySelectorAll("[data-page]").forEach(function (a) {
+    a.setAttribute("href", base + a.getAttribute("data-page"));
+  });
+})();
+</script>
+</body>
+</html>

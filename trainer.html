@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный тренажёр по хадисам: 4 шага | Hadith Beginner</title>
+<meta name="description" content="Пошаговый тренажёр: соберите иснад, классифицируйте хадисы, найдите каверзные ошибки и проверьте «вирусный хадис» по пяти шагам.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128214;</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="Hadith Beginner — на главную">
+      <span class="logo-mark" aria-hidden="true">۞</span>
+      <span><strong>Hadith Beginner</strong><small>основы хадисов на русском</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ Меню</button>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a href="index.html#osnovy">Основы</a>
+      <a href="index.html#hadisy">Хадисы с толкованиями</a>
+      <a href="database.html">Главные хадисы</a>
+      <a href="quiz.html">Тест</a>
+      <a href="trainer.html" class="active">Тренажёр</a>
+      <a href="index.html#slovar">Словарь</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" id="trainerTop">
+    <div class="wrap">
+      <p class="eyebrow">Отдельная страница · интерактивный тренажёр</p>
+      <h1>Тренажёр по шагам: от цепочки к выводу</h1>
+      <p class="lead">Этапы открываются по очереди: сначала соберите иснад руками, затем научитесь называть вид хадиса по описанию, найдите ошибки в правдоподобных утверждениях и, наконец, проведите полную проверку одной вирусной цитаты.</p>
+      <div class="trainer-progress">
+        <div class="quiz-head light-head"><span id="trainerStagesLabel">Пройдено этапов: 0 из 4</span><span id="trainerTotalScore">Баллы: 0 из 25</span></div>
+        <div class="progress-track small light-track"><div class="progress-fill" id="trainerProgress" style="width:0%"></div></div>
+      </div>
+      <nav class="stage-nav" aria-label="Этапы тренажёра">
+        <button type="button" class="stage-nav-btn active" data-goto-stage="1">1. Собери иснад <small id="stageScore1">Счёт этапа: 0/8</small></button>
+        <button type="button" class="stage-nav-btn locked" data-goto-stage="2" disabled>2. Классифицируй <small id="stageScore2">Счёт этапа: 0/6</small></button>
+        <button type="button" class="stage-nav-btn locked" data-goto-stage="3" disabled>3. Найди ошибку <small id="stageScore3">Счёт этапа: 0/6</small></button>
+        <button type="button" class="stage-nav-btn locked" data-goto-stage="4" disabled>4. Проверь по шагам <small id="stageScore4">Счёт этапа: 0/5</small></button>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <!-- STAGE 1 -->
+    <div class="trainer-panel" id="stagePanel1">
+      <p class="eyebrow">Этап 1 из 4</p>
+      <h2>Соберите иснад по порядку</h2>
+      <p class="section-lead">Хадис «Дела — по намерениям» (аль-Бухари, 1). Нажмите карточки в порядке передачи: от Пророка ﷺ — к аль-Бухари. Нажатая карточка внизу убирает её из цепочки. Этап засчитывается только при полностью верной последовательности.</p>
+      <h3 class="tile-title">Доступные звенья</h3>
+      <div class="tile-pool" id="isnadPool"></div>
+      <h3 class="tile-title">Ваша цепочка</h3>
+      <ol class="built-list" id="isnadBuilt"></ol>
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-primary" id="isnadCheck">Проверить цепочку</button>
+        <button type="button" class="btn btn-ghost dark" id="isnadReset">Сбросить</button>
+        <button type="button" class="btn btn-primary" id="toStage2" hidden>Этап пройден → Классификация</button>
+      </div>
+      <p class="quiz-feedback" id="isnadFeedback" aria-live="polite"></p>
+    </div>
+
+    <!-- STAGE 2 -->
+    <div class="trainer-panel" id="stagePanel2" hidden>
+      <p class="eyebrow">Этап 2 из 4</p>
+      <h2>Классифицируйте по описанию</h2>
+      <p class="section-lead">В каждом задании описание хадиса или передачи нужно отнести к правильному виду: сахих, хасан, мутаватир, маукуф, слабый, выдуманный.</p>
+      <div id="classifyList"></div>
+      <button type="button" class="btn btn-primary" id="toStage3" hidden>Все задания отвечены → Найди ошибку</button>
+    </div>
+
+    <!-- STAGE 3 -->
+    <div class="trainer-panel" id="stagePanel3" hidden>
+      <p class="eyebrow">Этап 3 из 4</p>
+      <h2>🔍 Каверзный этап: найди ошибку</h2>
+      <p class="section-lead">Каждое утверждение звучит уверенно, но в нём спрятана одна типичная ошибка: подмена маукуф на марфу‘, разрыв по датам жизни, игнорирование шаддз, искажение матна или невозможный номер. Укажите именно ошибку — объяснение подскажет, почему так нельзя.</p>
+      <div id="mistakesList"></div>
+      <button type="button" class="btn btn-primary" id="toStage4" hidden>Все задания отвечены → Проверка по шагам</button>
+    </div>
+
+    <!-- STAGE 4 -->
+    <div class="trainer-panel" id="stagePanel4" hidden>
+      <p class="eyebrow">Этап 4 из 4</p>
+      <h2>Проверьте «вирусный хадис» по шагам</h2>
+      <div class="scenario-box">
+        <p><strong>Ситуация:</strong> в соцсети — картинка: «Пророк ﷺ сказал: …» (без сборника и номера). 200 тысяч репостов, люди уже делают из цитаты категоричный вывод. Проведите проверку в правильном порядке: шаги открываются один за другим.</p></div>
+      <div class="quiz-box verify-box" id="verifyBox"></div>
+    </div>
+
+    <div class="quiz-result trainer-finish" id="trainerFinish" hidden>
+      <h2>🎉 Тренажёр пройден</h2>
+      <p id="trainerFinishText"></p>
+      <p class="quiz-actions">
+        <button type="button" class="btn btn-primary" id="trainerRestart">Пройти заново</button>
+        <a class="btn btn-ghost dark" href="quiz.html">Закрепить тестом</a>
+        <a class="btn btn-ghost dark" href="database.html">Главные хадисы в базе</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Hadith Beginner</strong> — пошаговый тренажёр: иснад, классификация, ошибки и проверка по алгоритму.</p>
+    <p class="footer-links">
+      <a href="index.html">Главная</a> · <a href="database.html">Главные хадисы</a> · <a href="quiz.html">Тест</a> · <a href="trainer.html">Тренажёр</a> · <a href="index.html#slovar">Словарь</a>
+    </p>
+  </div>
+</footer>
+
+<script src="js/trainer-data.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/trainer.js"></script>
+</body>
+</html>

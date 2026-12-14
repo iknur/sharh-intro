@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест понимания: основы хадисов и «найди ошибку» | Hadith Beginner</title>
+<meta name="description" content="Отдельная страница теста: 10 базовых вопросов и 10 каверзных вопросов на типичные ошибки — неверные ссылки, разорванные цепочки, подмену понятий.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128214;</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="Hadith Beginner — на главную">
+      <span class="logo-mark" aria-hidden="true">۞</span>
+      <span><strong>Hadith Beginner</strong><small>основы хадисов на русском</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ Меню</button>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a href="index.html#osnovy">Основы</a>
+      <a href="index.html#hadisy">Хадисы с толкованиями</a>
+      <a href="database.html">Главные хадисы</a>
+      <a href="quiz.html" class="active">Тест</a>
+      <a href="trainer.html">Тренажёр</a>
+      <a href="index.html#slovar">Словарь</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Отдельная страница · проверка понимания</p>
+      <h1>Тест: основы и каверзные ошибки</h1>
+      <p class="lead">Сначала — база: иснад, матн, условия сахиха и главные сборники. Затем — режим «Найди ошибку»: там каждое утверждение выглядит правдоподобно, но содержит типичный подвох новичка (невозможный номер хадиса, разрыв цепочки по датам, «слабый значит выдуманный» и т. п.).</p>
+      <p><a class="btn btn-ghost light" href="index.html#osnovy">← Повторить основы</a> <a class="btn btn-ghost light" href="trainer.html">К тренажёру →</a></p>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="modeTitle">
+    <h2 id="modeTitle">Выберите режим</h2>
+    <div class="mode-grid" role="group" aria-label="Режимы теста">
+      <button type="button" class="mode-btn active" data-mode="basic">
+        <strong>Базовый</strong><span>10 вопросов по основам</span><small data-best="basic"></small>
+      </button>
+      <button type="button" class="mode-btn" data-mode="tricky">
+        <strong>🔍 Найди ошибку</strong><span>10 каверзных вопросов с подвохом</span><small data-best="tricky"></small>
+      </button>
+      <button type="button" class="mode-btn" data-mode="mixed">
+        <strong>Смешанный</strong><span>все 20 вопросов вперемешку</span><small data-best="mixed"></small>
+      </button>
+    </div>
+
+    <div class="quiz-box" id="quizBox">
+      <div class="quiz-head">
+        <span id="quizStep">Вопрос 1 из 10</span>
+        <span id="quizScoreLabel">Верных: 0</span>
+      </div>
+      <div class="progress-track small"><div class="progress-fill" id="quizProgress" style="width:0%"></div></div>
+      <h3 id="quizQuestion"></h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-primary" id="quizNextBtn" hidden>Следующий вопрос</button>
+        <button type="button" class="btn btn-ghost dark" id="quizRestartBtn" hidden>Пройти заново</button>
+      </div>
+      <div class="quiz-result" id="quizResult" hidden>
+        <h3 id="quizResultTitle"></h3>
+        <p id="quizResultText"></p>
+        <div id="quizReview"></div>
+        <p>
+          <a class="btn btn-primary" href="trainer.html">Теперь — тренажёр по шагам</a>
+          <a class="btn btn-ghost dark" href="database.html">Главные хадисы в базе</a>
+        </p>
+      </div>
+    </div>
+    <p class="hint">Лучший результат по каждому режиму сохраняется в браузере (localStorage).</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Hadith Beginner</strong> — тест понимания: база и каверзный режим «найди ошибку».</p>
+    <p class="footer-links">
+      <a href="index.html">Главная</a> · <a href="database.html">Главные хадисы</a> · <a href="quiz.html">Тест</a> · <a href="trainer.html">Тренажёр</a> · <a href="index.html#slovar">Словарь</a>
+    </p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

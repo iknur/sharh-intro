@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основы хадисов — толкования и источники | Hadith Beginner</title>
+<meta name="description" content="Русскоязычное введение в хадисы: что такое иснад и матн, классификация, шесть главных сборников, хадисы с толкованиями и точными ссылками, тест и словарь терминов.">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#128214;</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="Hadith Beginner — на главную">
+      <span class="logo-mark" aria-hidden="true">۞</span>
+      <span><strong>Hadith Beginner</strong><small>основы хадисов на русском</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ Меню</button>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a href="#osnovy">Основы</a>
+      <a href="#klassifikatsiya">Классификация</a>
+      <a href="#istochniki">Источники</a>
+      <a href="#hadisy">Хадисы с толкованиями</a>
+      <a href="database.html">Главные хадисы</a>
+      <a href="quiz.html">Тест</a>
+      <a href="trainer.html">Тренажёр</a>
+      <a href="#slovar">Словарь</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Учебное введение · на русском языке</p>
+        <h1>Хадисы: с чего начать и как их понимать</h1>
+        <p class="lead">
+          Хадис — это сообщение о словах, делах и одобрениях Пророка Мухаммада ﷺ, дошедшее по цепочке
+          передатчиков. Это введение объясняет, <strong>как устроен хадис</strong>, <strong>как проверяют его
+          достоверность</strong> и <strong>где искать точную ссылку на источник</strong> — с краткими толкованиями
+          для начинающих.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hadisy">Перейти к хадисам с толкованиями</a>
+          <a class="btn btn-ghost" href="#osnovy">Сначала — основы</a>
+          <button class="btn btn-ghost" type="button" id="randomHadithBtn">🎲 Случайный хадис</button>
+        </div>
+        <ul class="hero-stats" aria-label="Статистика курса">
+          <li><strong id="statHadiths">13</strong><span>хадисов с разбором</span></li>
+          <li><strong>6</strong><span>главных сборников</span></li>
+          <li><strong id="statTerms">27</strong><span>терминов в словаре</span></li>
+          <li><strong>20</strong><span>вопросов в тесте</span></li>
+        </ul>
+        <div class="progress-box" aria-live="polite">
+          <div class="progress-label"><span>Ваш прогресс изучения</span><span id="progressText">0 из 13 отмечено</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+          <p class="hint">Отмечайте хадисы как изученные — прогресс сохранится в браузере.</p>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Пример хадиса">
+        <p class="hero-card-tag">Хадис, с которого начинается «Сахих» аль-Бухари</p>
+        <p class="arabic" dir="rtl" lang="ar">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ</p>
+        <p class="hero-card-tr">«Поистине, дела — только по намерениям…»</p>
+        <p class="hero-card-src">аль-Бухари, 1 · Муслим, 1907 · передал Умар ибн аль-Хаттаб</p>
+        <a href="#anatomiya">Как устроен этот хадис: иснад и матн ↓</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- LEARNING PATH -->
+  <section class="section wrap" id="osnovy" aria-labelledby="osnovyTitle">
+    <p class="eyebrow">Маршрут обучения</p>
+    <h2 id="osnovyTitle">Пять шагов новичка</h2>
+    <p class="section-lead">Идите по порядку: сначала — язык и устройство, затем — проверка достоверности, источники, живые примеры и закрепление.</p>
+    <ol class="path-grid">
+      <li><a href="#anatomiya"><span class="step-num">1</span><strong>Анатомия хадиса</strong><span>Что такое иснад и матн</span></a></li>
+      <li><a href="#klassifikatsiya"><span class="step-num">2</span><strong>Классификация</strong><span>Сахих, хасан, да‘иф и другие виды</span></a></li>
+      <li><a href="#proverka"><span class="step-num">3</span><strong>Проверка</strong><span>Пошаговый алгоритм новичка</span></a></li>
+      <li><a href="#istochniki"><span class="step-num">4</span><strong>Источники</strong><span>Шесть главных сборников</span></a></li>
+      <li><a href="trainer.html"><span class="step-num">5</span><strong>Практика</strong><span>Тренажёр с шагами и тест на ошибки</span></a></li>
+    </ol>
+
+    <div class="term-cards">
+      <article class="term-card">
+        <h3>Хадис</h3>
+        <p>Сообщение о словах, действиях или одобрении Пророка Мухаммада ﷺ, переданное по цепочке людей. Хадис изучает наука, возникшая уже в I веке хиджры.</p>
+      </article>
+      <article class="term-card">
+        <h3>Сунна</h3>
+        <p>Образец жизни Пророка ﷺ: то, что он говорил и делал и чему учил. Хадис — это <em>отчёт</em> о сунне; вся Сунна обращается в хадисы, но не наоборот.</p>
+      </article>
+      <article class="term-card">
+        <h3>Иснад</h3>
+        <p>Цепочка передатчиков: «рассказал мне X от Y, тот — от Z…». По иснаду проверяют, непрерывна ли передача и надёжны ли люди в цепочке.</p>
+      </article>
+      <article class="term-card">
+        <h3>Матн</h3>
+        <p>Собственно текст хадиса. Его сверяют с Кораном, с более сильными передачами того же хадиса и с фактами, которые нельзя было не знать.</p>
+      </article>
+      <article class="term-card">
+        <h3>Шарх (толкование)</h3>
+        <p>Объяснение хадиса учёными: значения редких слов, контекст, пользы и выводы. Цель приложения — дать шарх в краткой, доступной форме.</p>
+      </article>
+      <article class="term-card">
+        <h3>Мухаддис</h3>
+        <p>Учёный по хадисам: собирает передачи, исследует биографии передатчиков, отделяет достоверное от слабого и выдуманного.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ANATOMY -->
+  <section class="section section-alt" id="anatomiya" aria-labelledby="anatomiyaTitle">
+    <div class="wrap">
+      <p class="eyebrow">Интерактивный разбор</p>
+      <h2 id="anatomiyaTitle">Анатомия одного хадиса</h2>
+      <p class="section-lead">Нажимайте на элементы цепочки хадиса «Дела — по намерениям» (аль-Бухари, 1): слева — матн, справа — иснад в обратном порядке. Так читается любой хадис.</p>
+
+      <div class="anatomy-grid">
+        <div class="anatomy-matn">
+          <h3>Матн — текст</h3>
+          <p class="arabic" dir="rtl" lang="ar">إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَىٰ…</p>
+          <p>«Поистине, дела — только по намерениям, и каждому человеку — только то, что он намеревался…»</p>
+          <button type="button" class="chip-btn anatomy-btn" data-anatomy="matn">Что это?</button>
+        </div>
+        <div class="anatomy-isnad" aria-label="Цепочка передатчиков">
+          <h3>Иснад — цепочка</h3>
+          <ol class="chain">
+            <li><button type="button" class="chain-btn" data-anatomy="bukhari">аль-Бухари записал</button></li>
+            <li class="chain-arrow" aria-hidden="true">← принял от</li>
+            <li><button type="button" class="chain-btn" data-anatomy="yahya">Яхья ибн Са‘ид аль-Ансари</button></li>
+            <li class="chain-arrow" aria-hidden="true">← от</li>
+            <li><button type="button" class="chain-btn" data-anatomy="muhammad">Мухаммад ибн Ибрахим ат-Тайми</button></li>
+            <li class="chain-arrow" aria-hidden="true">← слышал от</li>
+            <li><button type="button" class="chain-btn" data-anatomy="alqama">‘Алькама ибн Ваккас</button></li>
+            <li class="chain-arrow" aria-hidden="true">← слышал от</li>
+            <li><button type="button" class="chain-btn" data-anatomy="umar">Умар ибн аль-Хаттаб</button></li>
+            <li class="chain-arrow" aria-hidden="true">← слышал от</li>
+            <li><button type="button" class="chain-btn prophet" data-anatomy="prophet">Пророк Мухаммад ﷺ</button></li>
+          </ol>
+        </div>
+      </div>
+      <div class="anatomy-info" id="anatomyInfo" role="status" aria-live="polite" tabindex="-1">
+        <strong>Нажмите на имя в цепочке</strong> или на кнопку «Что это?» у матна — здесь появится пояснение о роли этого человека и звена.
+      </div>
+      <p class="note">Упрощённая схема: в полной цепочке у аль-Бухари между ним и Яхьей стоят ещё передатчики (аль-Хумайди и Суфьян ибн ‘Уяйна). Полный иснад любого хадиса смотрите в самом сборнике по указанной ссылке.</p>
+    </div>
+  </section>
+
+  <!-- CLASSIFICATION -->
+  <section class="section wrap" id="klassifikatsiya" aria-labelledby="klassTitle">
+    <p class="eyebrow">Классификация</p>
+    <h2 id="klassTitle">Виды хадисов по трём осям</h2>
+    <p class="section-lead">Один хадис можно описать сразу по трём признакам: насколько он достоверен, сколькими людьми передан и к кому отнесён.</p>
+
+    <div class="tabs" role="tablist" aria-label="Оси классификации">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="doстоверность" id="tab-dost" aria-controls="panel-dostovernost">По достоверности</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="kolichestvo" id="tab-kol" aria-controls="panel-kolichestvo">По числу передатчиков</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="otnesenie" id="tab-otn" aria-controls="panel-otnesenie">К кому отнесён</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-dostovernost" role="tabpanel" aria-labelledby="tab-dost">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Категория</th><th>Что значит</th><th>Как использовать</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-sahih">Сахих</span></td><td>Цепочка непрерывна, передатчики справедливы (‘адаля) и точны (забт), нет шаддз и скрытого дефекта ‘илля.</td><td>Полноценный довод в вере, поклонении и нравственности.</td></tr>
+            <tr><td><span class="badge badge-hasan">Хасан</span></td><td>Почти как сахих, но точность одного из передатчиков чуть ниже строгой нормы.</td><td>Принят большинством учёных как довод; занимает место между сахихом и слабым.</td></tr>
+            <tr><td><span class="badge badge-daif">Да‘иф</span></td><td>Слабый: нарушено условие достоверности — разрыв цепочки, слабый передатчик и т. п.</td><td>Не выдуманный: ряд учёных допускает его только в побуждении к добрым делам при строгих условиях, но <em>не</em> в догматических вопросах.</td></tr>
+            <tr><td><span class="badge badge-maudu">Мауду‘</span></td><td>Выдуманный, сознательно подложный текст.</td><td>Нельзя передавать с приписыванием Пророку ﷺ ни в коем случае.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">Пять условий сахиха: <strong>1)</strong> непрерывный иснад, <strong>2)</strong> ‘адаля передатчиков, <strong>3)</strong> их забт, <strong>4)</strong> отсутствие шаддз, <strong>5)</strong> отсутствие скрытой ‘илля.</p>
+    </div>
+
+    <div class="tab-panel" id="panel-kolichestvo" role="tabpanel" aria-labelledby="tab-kol">
+      <div class="cards-3">
+        <article class="mini-card"><h3>Мутаватир</h3><p>На каждом уровне цепочки — столько передатчиков, что сговор о лжи невозможен. Даёт знание, не нуждающееся в проверке отдельных людей. Примеров с чистой строгостью немного.</p></article>
+        <article class="mini-card"><h3>Машхур</h3><p>Передан тремя и более передатчиками, но не достигает уровня мутаватира. Его тоже не передаёт один человек.</p></article>
+        <article class="mini-card"><h3>Ахад</h3><p>Не доходит до мутаватира: может быть передан даже одним человеком на каком-то уровне. Подавляющее большинство хадисов — ахад; при выполнении условий сахиха они принимаются как довод.</p></article>
+      </div>
+      <p class="hint">Внутри ахад выделяют <strong>‘азиз</strong> (не менее двух передатчиков на каждом уровне) и <strong>гариб</strong> (одиночный на каком-то уровне).</p>
+    </div>
+
+    <div class="tab-panel" id="panel-otnesenie" role="tabpanel" aria-labelledby="tab-otn">
+      <div class="cards-3">
+        <article class="mini-card"><h3>Марфу‘</h3><p>Возведён к Пророку ﷺ: его слова, действие или одобрение. Это основная масса хадисов, о которых обычно говорят «хадис Пророка».</p></article>
+        <article class="mini-card"><h3>Маукуф</h3><p>Остановлен на сподвижнике: приписывается ему, а не Пророку ﷺ. Иногда имеет силу марфу‘, если содержание нельзя было узнать иначе, чем от Пророка.</p></article>
+        <article class="mini-card"><h3>Хадис кудси</h3><p>Смысл от Аллаха, формулировка от Пророка ﷺ. Отличается от Корана: не читается в молитве как Коран и не является частью Корана.</p></article>
+      </div>
+      <p class="hint">Есть также <strong>макту‘</strong> — сообщение табии́на (поколения после сподвижников). Оно ценно как свидетельство ранней общины, но не приравнивается к словам Пророка.</p>
+    </div>
+  </section>
+
+  <!-- EVALUATION -->
+  <section class="section section-alt" id="proverka" aria-labelledby="provTitle">
+    <div class="wrap">
+      <p class="eyebrow">Алгоритм проверки</p>
+      <h2 id="provTitle">Как новичку проверить хадис</h2>
+      <p class="section-lead">Полная экспертиза — работа мухаддисов, но выстроить цепочку вопросов может каждый. Нажимайте на шаги.</p>
+      <div class="steps-layout">
+        <ol class="eval-steps" id="evalSteps">
+          <li><button type="button" class="eval-btn active" data-step="0">1. Найдите источник</button></li>
+          <li><button type="button" class="eval-btn" data-step="1">2. Прочитайте иснад</button></li>
+          <li><button type="button" class="eval-btn" data-step="2">3. Оцените передатчиков</button></li>
+          <li><button type="button" class="eval-btn" data-step="3">4. Сравните передачи</button></li>
+          <li><button type="button" class="eval-btn" data-step="4">5. Сверьте оценку учёных</button></li>
+        </ol>
+        <div class="eval-detail" id="evalDetail" role="status" aria-live="polite">
+          <h3>1. Найдите источник</h3>
+          <p>Сначала — точная ссылка: сборник, книга, номер хадиса. Без этого любой «хадис из интернета» остаётся слухом. Номер может отличаться между изданиями одного сборника, поэтому всегда указывайте издание или хотя бы сборник.</p>
+          <label class="check-label"><input type="checkbox" class="eval-check"> Я нашёл ссылку на сборник и номер хадиса</label>
+        </div>
+      </div>
+      <div class="warn-box">
+        <strong>Важно:</strong> если оценка хадиса расходится у учёных или вы не уверены — не выносите вердикт самостоятельно и не спорьте «по цепочке из памяти». Спросите знающих и сверьтесь с признанными источниками (см. раздел «Библиография»).
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="section wrap" id="istochniki" aria-labelledby="sourcesTitle">
+    <p class="eyebrow">Канонические сборники</p>
+    <h2 id="sourcesTitle">Шесть главных книг и другие важные сборники</h2>
+    <p class="section-lead">«Шесть книг» (аль-кутуб ас-ситта) — проверенный корпус, которым пользуются учёные всех школ. Числа хадисов даны приблизительно: подсчёты различаются из-за повторов и методики.</p>
+    <div class="books-grid">
+      <article class="book-card">
+        <p class="book-arabic" dir="rtl" lang="ar">صحيح البخاري</p>
+        <h3>Сахих аль-Бухари</h3>
+        <p class="book-meta">Мухаммад ибн Исмаил аль-Бухари (194–256 гг. х. / 810–870 гг.)</p>
+        <p>Самый авторитетный сборник. Аль-Бухари отбирал хадисы, удовлетворяющие его строгим условиям, и расставил их по главам фикха, включая в заголовки тонкие выводы. ~7,5 тыс. хадисов с повторами.</p>
+        <p class="book-note">Открывается хадисом о намерениях — это осознанный выбор автора.</p>
+      </article>
+      <article class="book-card">
+        <p class="book-arabic" dir="rtl" lang="ar">صحيح مسلم</p>
+        <h3>Сахих Муслим</h3>
+        <p class="book-meta">Муслим ибн аль-Хаджжадж ан-Найсабури (204–261 гг. х. / 821–875 гг.)</p>
+        <p>Второй из двух «Сахихов». Упорядочен по темам, внутри темы хадисы сгруппированы вместе с вариантами цепочек. ~7,5 тыс. с повторами, ~3 тыс. без повторений.</p>
+        <p class="book-note">Хадисы, принятые обеими шейхами, называют муттафак ‘алейхи.</p>
+      </article>
+      <article class="book-card">
+        <p class="book-arabic" dir="rtl" lang="ar">سنن أبي داود</p>
+        <h3>Сунан Абу Давуда</h3>
+        <p class="book-meta">Абу Давуд Сулейман ибн аль-Аш‘ас ас-Сиджистани (202–275 гг. х. / 817–889 гг.)</p>
+        <p>Сборник по главам права. Автор прямо писал, что слабые хадисы в нём помечены, а непомеченные — в основном достоверны или близки к этому. ~4,8 тыс. хадисов.</p>
+        <p class="book-note">Главный источник правовых хадисов после двух «Сахихов».</p>
+      </article>
+      <article class="book-card">
+        <p class="book-arabic" dir="rtl" lang="ar">جامع الترمذي</p>
+        <h3>Джами‘ ат-Тирмизи</h3>
+        <p class="book-meta">Мухаммад ибн ‘Иса ат-Тирмизи (209–279 гг. х. / 824–892 гг.)</p>
+        <p>К хадисам добавляет оценку самого автора — «хасан», «сахих», «гариб» — и мнения учёных. Незаменим как учебник оценки. ~3,9 тыс. хадисов.</p>
+        <p class="book-note">Именно ат-Тирмизи ввёл в оборот категорию «хасан сахих».</p>
+      </article>
+      <article class="book-card">
+        <p class="book-arabic" dir="rtl" lang="ar">سنن النسائي</p>
+        <h3>Сунан ан-Насаи</h3>
+        <p class="book-meta">Ахмад ибн Шу‘айб ан-Насаи (215–303 гг. х. / 830–915 гг.)</p>
+        <p>Строгий отбор: ан-Насаи был известен жёсткостью к передатчикам. Основной «Сунан» — сокращённая версия его большой книги. ~5,6 тыс. хадисов.</p>
+        <p class="book-note">Его «малый Сунан» и входит в шесть книг.</p>
+      </article>
+      <article class="book-card">
+        <p class="book-arabic" dir="rtl" lang="ar">سنن ابن ماجه</p>
+        <h3>Сунан Ибн Маджи</h3>
+        <p class="book-meta">Мухаммад ибн Язид Ибн Маджа (209–273 гг. х. / 824–887 гг.)</p>
+        <p>Завершает шесть книг. Содержит ряд слабых хадисов, часть которых в других сборниках отсутствуют, — поэтому к нему применяют дополнительную проверку. ~4,3 тыс. хадисов.</p>
+        <p class="book-note">Нумерация заметно различается между изданиями.</p>
+      </article>
+    </div>
+
+    <h3 class="sub-title">Важные сборники вне «шести»</h3>
+    <div class="cards-3">
+      <article class="mini-card"><h3>«Муснад» Ахмада</h3><p>Ахмад ибн Ханбаль (164–241 гг. х.) сгруппировал хадисы по сподвижникам-передатчикам. Огромный корпус — около 30 тыс. текстов с повторами, много уникальных цепочек.</p></article>
+      <article class="mini-card"><h3>«Муватта» Малика</h3><p>Один из ранних сборников (Малик ибн Анас, 93–179 гг. х.), отражающий практику мединцев. Включает высказывания сподвижников и табиинов.</p></article>
+      <article class="mini-card"><h3>«40 хадисов» ан-Навави</h3><p>Классическая учебная подборка имама ан-Навави (671 г. х.) с комментарием. Большинство хадисов — сахих или хасан; это удобный «второй учебник» после основ.</p></article>
+    </div>
+  </section>
+
+  <!-- HADITH LIBRARY -->
+  <section class="section section-alt" id="hadisy" aria-labelledby="libraryTitle">
+    <div class="wrap">
+      <p class="eyebrow">Библиотека</p>
+      <h2 id="libraryTitle">Хадисы с толкованиями и ссылками</h2>
+      <p class="section-lead">Каждый разбор содержит арабский фрагмент, перевод, источник с номером, степень достоверности, краткое толкование и практические «пользы» (фаваид). Нажимайте «Показать разбор».</p>
+
+      <div class="controls" role="search">
+        <label class="control">
+          <span>Поиск</span>
+          <input type="search" id="searchInput" placeholder="Например: намерение, гнев, Муслим…" autocomplete="off">
+        </label>
+        <label class="control">
+          <span>Тема</span>
+          <select id="themeFilter">
+            <option value="all">Все темы</option>
+            <option value="Вера и намерение">Вера и намерение</option>
+            <option value="Поклонение">Поклонение</option>
+            <option value="Нрав">Нрав</option>
+            <option value="Милосердие и общество">Милосердие и общество</option>
+            <option value="Знание">Знание</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>Источник</span>
+          <select id="sourceFilter">
+            <option value="all">Все сборники</option>
+            <option value="bukhari">Сахих аль-Бухари</option>
+            <option value="muslim">Сахих Муслим</option>
+            <option value="other">Другие сборники</option>
+          </select>
+        </label>
+        <label class="control control-check">
+          <input type="checkbox" id="onlyLearned"> Только изученные
+        </label>
+        <p class="results-count" id="resultsCount" aria-live="polite"></p>
+      </div>
+
+      <div class="hadith-grid" id="hadithGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>Ничего не нашлось. Попробуйте смягчить запрос или сбросить фильтры.</p>
+    </div>
+  </section>
+
+  <!-- ПРАКТИКА: отдельные страницы -->
+  <section class="section wrap" id="test" aria-labelledby="practiceTitle">
+    <p class="eyebrow">Практика на отдельных страницах</p>
+    <h2 id="practiceTitle">Проверьте понимание и потренируйтесь</h2>
+    <p class="section-lead">Тест, пошаговый тренажёр и малая база главных хадисов вынесены на отдельные страницы — так на телефоне ничего не теряется, а прогресс считается отдельно.</p>
+    <div class="cards-3 practice-cards">
+      <article class="mini-card">
+        <h3>🎓 Тест понимания</h3>
+        <p>Базовые 10 вопросов плюс каверзные 10 «найди ошибку»: неверные номера, разорванные цепочки, подмена понятий «слабый = выдуманный» и др.</p>
+        <p><a class="btn btn-primary" href="quiz.html">Открыть тест →</a></p>
+      </article>
+      <article class="mini-card">
+        <h3>🧭 Интерактивный тренажёр</h3>
+        <p>4 шага: соберите иснад по порядку, классифицируйте описания, найдите ошибки в утверждениях и пройдите проверку «вирусного хадиса» по шагам.</p>
+        <p><a class="btn btn-primary" href="trainer.html">Открыть тренажёр →</a></p>
+      </article>
+      <article class="mini-card">
+        <h3>🗄️ Главные хадисы (база)</h3>
+        <p>Малая база из 10 ключевых хадисов по мотивам Short'а: арабский нюанс, контекст, связанные тексты, примечание по иснаду и предупреждение от изолированного вывода.</p>
+        <p><a class="btn btn-primary" href="database.html">Открыть базу →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section class="section section-alt" id="slovar" aria-labelledby="glossTitle">
+    <div class="wrap">
+      <p class="eyebrow">Словарь терминов</p>
+      <h2 id="glossTitle">Глоссарий начинающего</h2>
+      <p class="section-lead">Начните с этих терминов — без них толкования читать трудно. Поиск работает по русскому и арабскому вариантам написания.</p>
+      <label class="control gloss-search">
+        <span>Поиск по словарю</span>
+        <input type="search" id="glossarySearch" placeholder="Например: иснад, сахих, забт…" autocomplete="off">
+      </label>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+      <p class="empty-state" id="glossaryEmpty" hidden>Термин не найден. Попробуйте другое написание.</p>
+    </div>
+  </section>
+
+  <!-- REFERENCES -->
+  <section class="section wrap" id="literatura" aria-labelledby="refsTitle">
+    <p class="eyebrow">Библиография</p>
+    <h2 id="refsTitle">Источники и литература для углубления</h2>
+    <div class="cards-2">
+      <article class="mini-card">
+        <h3>Первичные источники (по ним даны ссылки)</h3>
+        <ul class="ref-list">
+          <li>аль-Бухари, Мухаммад ибн Исмаил. <em>Аль-Джами‘ ас-сахих</em> («Сахих аль-Бухари»).</li>
+          <li>Муслим ибн аль-Хаджжадж. <em>Аль-Джами‘ ас-сахих</em> («Сахих Муслим»).</li>
+          <li>Абу Давуд, Сулейман ибн аль-Аш‘ас. <em>Сунан Абу Давуда</em>.</li>
+          <li>ат-Тирмизи, Мухаммад ибн ‘Иса. <em>Аль-Джами‘ аль-кабир</em> («Сунан ат-Тирмизи»).</li>
+          <li>ан-Насаи, Ахмад ибн Шу‘айб. <em>Ас-Сунан ас-сагир</em> («Сунан ан-Насаи»).</li>
+          <li>Ибн Маджа, Мухаммад ибн Язид. <em>Сунан Ибн Маджи</em>.</li>
+          <li>Ахмад ибн Ханбаль. <em>Аль-Муснад</em>.</li>
+        </ul>
+      </article>
+      <article class="mini-card">
+        <h3>Наука о хадисах (мусталах) и комментарии</h3>
+        <ul class="ref-list">
+          <li>Ибн ас-Салах. <em>Му́каддима</em> («Введение в науку о хадисах») — классический учебник терминологии.</li>
+          <li>Ибн Хаджар аль-‘Аскаляни. <em>Нухбат аль-фикар</em> с комментарием <em>Нузхат ан-назар</em>; а также большой комментарий к аль-Бухари <em>Фатх аль-Бари</em>.</li>
+          <li>ан-Навави. Комментарий к «Сахиху» Муслима (<em>Шарх Сахих Муслим</em>) и сборник <em>Аль-Арба‘ин ан-Нававийя</em> («40 хадисов»).</li>
+          <li>аль-‘Ираки. Стихотворная «тысяча» (<em>Альфия</em>) по науке о хадисах с её комментариями — популярный мнемонический учебник.</li>
+          <li>ас-Суюти. <em>Тадриб ар-рави</em> — расширенный комментарий к «Му́каддиме» Ибн ас-Салаха.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="warn-box">
+      <strong>О номерах хадисов:</strong> в разных печатных изданиях и приложениях нумерация одного сборника может отличаться на несколько единиц (например, в «Сунане Ибн Маджи»). В этом учебнике указаны общепринятые номера; при расхождении сверяйтесь по книге, главе и тексту, а не по номеру в одиночку.
+    </div>
+    <div class="warn-box muted">
+      <strong>Характер материала:</strong> толкования здесь — краткий учебный шарх для первого знакомства, а не фетва и не замена чтению классических комментариев. Спорные вопросы (степень отдельных хадисов, правовые выводы) требуют обращения к знающим.
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Hadith Beginner</strong> — русское введение в основы хадисов: классификация, источники, толкования, тест и словарь.</p>
+    <p class="footer-links">
+      <a href="#osnovy">Основы</a> · <a href="#istochniki">Источники</a> · <a href="#hadisy">Хадисы</a> · <a href="database.html">Главные хадисы</a> · <a href="quiz.html">Тест</a> · <a href="trainer.html">Тренажёр</a> · <a href="#slovar">Словарь</a> · <a href="#literatura">Библиография</a>
+    </p>
+    <p class="hint">Сделано как статический учебный сайт: откройте <code>index.html</code> в браузере — сборка и сервер не нужны. Файл <code>context.txt</code> в проекте оказался пустым, поэтому наполнение собрано по классическим источникам, перечисленным выше.</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
